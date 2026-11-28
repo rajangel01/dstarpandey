@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import "./App.css";
 
@@ -16,15 +15,19 @@ export default function App() {
 
   return (
     <div className="website">
-
       {/* Floating hearts */}
       <div className="hearts">
         {Array.from({ length: 15 }).map((_, i) => (
-          <span key={i} style={{
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 8}s`,
-            animationDuration: `${6 + Math.random() * 6}s`
-          }}>♥</span>
+          <span
+            key={i}
+            style={{
+              left: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 8}s`,
+              animationDuration: `${6 + Math.random() * 6}s`,
+            }}
+          >
+            ♥
+          </span>
         ))}
       </div>
 
@@ -59,9 +62,9 @@ export default function App() {
         <h2>And So, Forever Begins...</h2>
         <div className="ornament">♡ ❀ ♡</div>
         <p className="story-text">
-          Some moments become memories, some memories become stories,
-          and some stories become forever.
-          Today, we celebrate the beginning of our forever.
+          Some moments become memories, some memories become stories, and some
+          stories become forever. Today, we celebrate the beginning of our
+          forever.
         </p>
       </section>
 
@@ -97,9 +100,8 @@ export default function App() {
           <p className="section-tag">A PROMISE OF FOREVER</p>
           <h2>One Ring, Infinite Promises</h2>
           <p>
-            Here's to holding hands through every season,
-            laughing through every little moment, and choosing
-            each other every single day.
+            Here's to holding hands through every season, laughing through every
+            little moment, and choosing each other every single day.
           </p>
           <div className="signature">With Love, Deepak & Prity</div>
         </div>
@@ -110,6 +112,24 @@ export default function App() {
         <div>♥ DEEPAK & PRITY ♥</div>
         <p>Finally Engaged · 22 November 2026</p>
         <p>Made with Love ♡</p>
+        {/* Special PDF Section */}
+        <section className="pdf-section">
+          <p className="section-tag">A LITTLE SURPRISE FOR YOU</p>
+          <h2>Our Special Memories 📖</h2>
+          <p>
+            Some memories are too precious to be forgotten. Open this little
+            book of love ❤️
+          </p>
+
+          <a
+            href="/photos/our-memories.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-button"
+          >
+            📖 Open Our Memories PDF
+          </a>
+        </section>
       </footer>
 
       {/* Fullscreen image preview */}
@@ -122,7 +142,6 @@ export default function App() {
           <p>{selected.caption}</p>
         </div>
       )}
-
     </div>
   );
 }
