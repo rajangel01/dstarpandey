@@ -1,38 +1,369 @@
-.App {
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff9f7;
+  color: #633d46;
+  font-family: 'Poppins', sans-serif;
+}
+
+.website {
+  overflow: hidden;
+  position: relative;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(255,239,239,.91), rgba(255,221,227,.86)),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1800")
+    center/cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.small-title,
+.section-tag {
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: #b47780;
+  font-weight: 500;
+}
+
+.ring {
+  font-size: 55px;
+  margin: 25px 0 10px;
+  animation: ringMove 3s infinite ease-in-out;
+}
+
+@keyframes ringMove {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-12px) rotate(10deg); }
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  color: #a94e68;
+  font-size: clamp(55px, 9vw, 105px);
+  font-weight: 400;
+}
+
+.names {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 55px);
+  margin-top: 10px;
+}
+
+.names span {
+  color: #ce8290;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.2em;
+}
+
+.hero-message {
+  margin: 22px 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.date {
+  display: inline-block;
+  border-top: 1px solid #cf9ba2;
+  border-bottom: 1px solid #cf9ba2;
+  padding: 12px 35px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.explore-btn {
+  display: block;
+  width: fit-content;
+  margin: auto;
+  padding: 13px 28px;
+  border-radius: 40px;
+  text-decoration: none;
+  color: white;
+  background: #b96b7d;
+  transition: .3s;
+}
+
+.explore-btn:hover {
+  background: #8f4258;
+  transform: translateY(-4px);
+}
+
+/* HEART ANIMATION */
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(190, 90, 120, .35);
+  font-size: 20px;
+  animation: floatHeart 9s linear infinite;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* STORY */
+
+.story {
+  text-align: center;
+  padding: 100px 20px;
+  background: #fff9f7;
+}
+
+.story h2,
+.gallery-section h2,
+.love-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 65px);
+  color: #a6536b;
+  margin-top: 15px;
+}
+
+.ornament {
+  color: #c78a93;
+  margin: 20px;
+  font-size: 25px;
+}
+
+.story-text {
+  max-width: 550px;
+  margin: auto;
+  line-height: 2;
+  font-size: 14px;
+  color: #896b70;
+}
+
+/* GALLERY */
+
+.gallery-section {
+  background: #fff0f0;
+  text-align: center;
+  padding: 90px 6%;
+}
+
+.gallery-subtitle {
+  font-size: 13px;
+  color: #99777c;
+  margin: 15px 0 40px;
+}
+
+.gallery {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.photo-card {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(120, 50, 70, .12);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.photo-card:hover img {
+  transform: scale(1.1);
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  color: white;
+  background: linear-gradient(transparent, rgba(50, 15, 30, .75));
+  opacity: 0;
+  transition: .4s;
+}
+
+.photo-card:hover .photo-overlay {
+  opacity: 1;
+}
+
+.photo-overlay span {
+  font-size: 30px;
+}
+
+.photo-overlay p {
+  font-size: 12px;
+}
+
+/* LOVE SECTION */
+
+.love-section {
+  padding: 100px 20px;
+  text-align: center;
+  background: #fff9f7;
+}
+
+.love-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 30px;
+  border: 1px solid #eac9cb;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 10px 40px rgba(130, 70, 80, .07);
+}
+
+.big-heart {
+  font-size: 50px;
+  color: #c76e85;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.love-card h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.love-card > p:not(.section-tag) {
+  line-height: 2;
+  font-size: 14px;
+  color: #8e7176;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  color: #b45d75;
+  font-size: 35px;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #9f5367;
+  text-align: center;
+  color: white;
+  padding: 35px 15px;
+  line-height: 2.2;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgba(25, 10, 18, .95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox p {
+  color: white;
+  margin-top: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.close-btn {
+  position: absolute;
+  right: 30px;
+  top: 15px;
   color: white;
+  font-size: 45px;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
-}
+/* RESPONSIVE */
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .photo-card {
+    height: 230px;
+  }
+
+  .gallery-section {
+    padding: 70px 15px;
+  }
+
+  .love-card {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-card {
+    height: 350px;
+  }
+
+  .hero-message {
+    font-size: 12px;
   }
 }
